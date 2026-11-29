@@ -93,7 +93,7 @@ T = {
     visit_h='Come see<br>the house.', visit_p='Leave us a note and we’ll set up a visit.',
     visit_btn='Request a visit →', visit_small=f'Tell us what you need — we’ll reply with availability and rates.',
     addr='5798 SW 68th Street<br>South Miami, FL 33143', maps='Google Maps', menu='Menu', skip='Skip to content',
-    tour_room='Room',
+    tour_room='Room', or_write='Or write to',
 ),
 'es': dict(
     lang='es', path='/es/', other='../', home='../', other_label='EN',
@@ -147,7 +147,7 @@ T = {
     visit_h='Ven a conocer<br>la casa.', visit_p='Escríbenos y coordinamos una visita.',
     visit_btn='Solicita una visita →', visit_small='Cuéntanos qué necesitas y te respondemos con disponibilidad y tarifas.',
     addr='5798 SW 68th Street<br>South Miami, FL 33143', maps='Google Maps', menu='Menú', skip='Saltar al contenido',
-    tour_room='Espacio',
+    tour_room='Espacio', or_write='O escribe a',
 ),
 }
 
@@ -273,7 +273,7 @@ def page(t):
 <section id="visit" class="visit" style="background-image:url({img('hall')})"><div class="scrim"></div>
 <div class="wrap pad visit-in"><div><h2 class="big">{t['visit_h']}</h2><p>{t['visit_p']}</p></div>
 <div class="visit-cta"><a class="btn light xl" data-cta href="{cta(t)}">{t['visit_btn']}</a>
-<p>{t['visit_small']} <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></div>
+<p>{t['visit_small']} {t['or_write']} <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></div>
 </section>
 </main>
 <footer><div class="wrap">
