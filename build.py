@@ -170,6 +170,9 @@ def page(t):
         f'<button type="button" class="room{" on" if i == 3 else ""}" data-i="{i}" aria-pressed="{"true" if i == 3 else "false"}">'
         f'<img src="{img(k)}" alt="" loading="lazy" width="72" height="56"><span><small>{i+1:02d}</small>{nm}</span></button>'
         for i, (k, nm, d) in enumerate(t['rooms']))
+    swipe = ''.join(
+        f'<article class="swipe-card"><img src="{img(k)}" alt="{esc(nm)}" loading="lazy"><div><span class="mono">{i+1:02d} / {len(t["rooms"]):02d}</span><h3>{nm}</h3><p>{d}</p></div></article>'
+        for i, (k, nm, d) in enumerate(t['rooms']))
     items = ''.join(
         f'<li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICONS[ic]}"/></svg></span>'
         f'<div><b>{ti}</b><span>{d}</span></div></li>' for ic, ti, d in t['items'])
@@ -246,7 +249,8 @@ def page(t):
 <div class="tour-view"><img id="tourImg" src="{img(r0[0])}" alt="{esc(r0[1])}">
 <div class="tour-card"><span class="mono" id="tourCode">04 / 07</span><h3 id="tourName">{r0[1]}</h3><p id="tourDesc">{r0[2]}</p></div></div>
 <div class="rooms" role="group" aria-label="{t['tour_room']}">{room_btns}</div>
-</div></div></section>
+</div>
+<div class="swipe" tabindex="0" aria-label="{t['tour_room']}">{swipe}</div></div></section>
 
 <section id="included" class="teal"><div class="wrap pad inc">
 <div class="inc-head"><h2 class="big">{t['inc_h']}</h2><p>{t['inc_p']}</p></div>
@@ -340,6 +344,8 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 .room{flex:1;min-height:72px;display:flex;align-items:center;gap:14px;text-align:left;padding:8px 14px 8px 8px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;border-radius:6px;border:1.5px solid #C9D6D8;background:#fff;color:#10222A}
 .room img{width:72px;height:56px;object-fit:cover;border-radius:4px;flex:none}
 .room span{display:flex;flex-direction:column}.room small{font:400 11px 'DM Mono',monospace;letter-spacing:.06em;opacity:.75}
+.swipe{display:none}
+.swipe-card{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:6px;overflow:hidden;border:1.5px solid #C9D6D8}.swipe-card img{width:100%;height:220px;object-fit:cover}.swipe-card div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}.swipe-card .mono{font-size:11px;color:#0A4F5C}.swipe-card h3{font-size:22px;line-height:1.15}.swipe-card p{margin:0;color:#46575C;font-size:15px;line-height:1.45}
 .room:hover{border-color:#0A4F5C}.room.on{background:#0A4F5C;border-color:#0A4F5C;color:#fff}
 .room:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #F4BC50;outline-offset:2px}
 /* included */
@@ -390,7 +396,7 @@ footer{background:#10222A;color:#B5C8CB;overflow:hidden;padding-top:64px;padding
  .hero{min-height:720px}.links>a:not(.lang){display:none}.logo img{height:48px}
  .tour-view{min-height:420px}.tour-card{left:12px;right:12px;bottom:12px;padding:18px}
  .strip div{border-right:0;border-bottom:1px solid rgba(255,255,255,.45)}.strip div:last-child{border-bottom:0}
- .sa{display:none}.sticky{padding:6px}.strip{display:none}.reviews figure{flex-basis:280px;padding:24px}.reviews blockquote{font-size:17px}
+ .tour{display:none}.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;scroll-padding-left:20px} .sa{display:none}.sticky{padding:6px}.strip{display:none}.reviews figure{flex-basis:280px;padding:24px}.reviews blockquote{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 '''
