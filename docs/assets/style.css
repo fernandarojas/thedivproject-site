@@ -19,7 +19,7 @@ h1,h2,h3{margin:0}
 /* hero */
 .hero{position:relative;min-height:820px;display:flex;flex-direction:column;background:#10222A center/cover no-repeat;color:#fff}
 .nav{position:relative;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-top:26px;padding-bottom:26px;width:100%}
-.logo img{height:64px;width:auto}
+.logo img{height:80px;width:auto}
 .links{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;font-size:16px}
 .links>a:not(.btn){color:#fff;text-decoration:none}.links>a:not(.btn):hover{text-decoration:underline}
 .lang{font-family:'DM Mono',monospace;font-size:13px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px}
