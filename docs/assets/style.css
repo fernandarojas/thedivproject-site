@@ -52,6 +52,7 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 .room img{width:72px;height:56px;object-fit:cover;border-radius:4px;flex:none}
 .room span{display:flex;flex-direction:column}.room small{font:400 11px 'DM Mono',monospace;letter-spacing:.06em;opacity:.75}
 .swipe-wrap{display:none}
+.reviews,.swipe{scrollbar-width:none}.reviews::-webkit-scrollbar,.swipe::-webkit-scrollbar{display:none}
 .swipe-card{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:6px;overflow:hidden;border:1.5px solid #C9D6D8}.swipe-card img{width:100%;height:220px;object-fit:cover}.swipe-card div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}.swipe-card .mono{font-size:11px;color:#0A4F5C}.swipe-card h3{font-size:22px;line-height:1.15}.swipe-card p{margin:0;color:#46575C;font-size:15px;line-height:1.45}
 .room:hover{border-color:#0A4F5C}.room.on{background:#0A4F5C;border-color:#0A4F5C;color:#fff}
 .room:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #F4BC50;outline-offset:2px}
