@@ -16,6 +16,8 @@ var HUBSPOT_URL = '';
     });
   });
   rooms.forEach(function(r){ var p = new Image(); p.src = r.img; });
+  var rv = document.getElementById('reviews');
+  document.querySelectorAll('.rev-btn').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
   var sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero'), visit = document.getElementById('visit');
   if ('IntersectionObserver' in window && sticky) {
     var seen = {};

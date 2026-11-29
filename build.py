@@ -32,11 +32,13 @@ ICONS = {
     'star': 'M12 3l2.6 5.6L20 9.3l-4 4l1 5.7L12 16.3L7 19l1-5.7l-4-4l5.4-.7z',
 }
 
-REVIEWS = [
+REVIEWS_OLD = [
     ('Excellent place to work. Management was very easy to work with. The facilities are well designed and clean.', 'Abbas Jessa'),
     ('Easy to park and walk to your office. Lots of trees around the property and comfortable social areas.', 'Santiago Rojas'),
     ('Good amenities, lot of parking spaces, always good coffee and snacks, and reasonable prices, close to everything!', 'Anji Ismail'),
 ]
+
+REVIEWS = [["Awesome place to work, I used to work at a Wework in Brickell City Center and the Div Project has proven to be a better solution as it offers a more personalize space with free parking and perks such as Uplift Desk, Samsung monitors, conference rooms, Nespresso coffee machine and quiet areas!", "Maria Corina Alfonzo", 5], ["I've had an excellent experience at this co-working space. The sign-up process was smooth and easy, with minimal hassle. The office manager deserves special mention—she’s incredibly welcoming and has made my time here fantastic. The space is always spotless, and the furniture is high-quality, with external monitors available for easy plug-and-play use. The design is thoughtful and creates a welcoming atmosphere from the moment you step in. A major plus is the parking space—while it's not covered, there's plenty of shade. The location is perfect, with everything conveniently close by. Highly recommend!", "Felipe Sinning", 5], ["Excellent place to work. Management was very easy to work with. The facilities are well designed and clean. I would rate it A+, really enjoyed it.", "Abbas Jessa", 5], ["The Div Project is a great place for freelancers and creatives looking to work in a coo-working ambience! Located in South Miami in a remodeled house with private parking and just few block away from Sunset Place and Whole Foods market, makes the perfect place to work.", "Alicia Tovar", 5], ["Great place to work! Easy to park and walk to your office. Lots of trees around the property and comfortable social areas. Private offices are spacious and come with complementary standup desks and chair.", "Santiago Rojas", 5], ["Great co-working space with amazing staff. Good amenities, lot of parking spaces, always good coffee and snacks, and reasonable prices, close to everything!", "Anji Ismail", 5], ["The best environment for work! It has a comfortable, homey feel with plenty of natural light and tons of snacks and refreshments. Roxana, the office manager, is super friendly and helpful. No shortage of lunch options in the area.", "Shaun Mosheim", 5], ["A comfortable and well equiped co-working space. The manager is super friendly and accommodating. Walking distance to restaurants and whole foods market. Loved it!", "Pedro Mones Cazon", 5], ["So far so good! The office manager is super nice and helpful. It’s a small, comfortable cowork space with all the amenities you need. Private parking makes it extra convenient. And close by to plenty of food options. Would recommend 👍🏼", "Jacquelyn Davis", 5], ["The Div Project is single-handedly the best co-working space in Miami! The space is so well maintained and the amenities offered to members are wonderful. Roxana, who runs the community management, is an absolute joy. Throughout our membership at The Div Project, Roxana has been so thoughtful, caring, and incredibly attentive. Thanks so much for everything, Roxana and The Div Project!", "Melissa Gutierrez", 5], ["Excellent option to have meetings or rent offices. Plenty of parking spaces and superb installations. Highly recommended.", "Oscar E. Rojas", 5], ["Excellent workspace, combined with the common areas like the lobby, dining room, and a spacious conference room. I felt very comfortable working here. Thank you.", "Luis Arreaza", 5], ["We loved our time at the Div Project. Grateful for the professionalism, ability to make the office our own, and the service. Also, Roxana was fantastic!", "Carlos Lollett", 5], ["The best offices in Miami! Great service from the staff and high-quality spaces, I couldn't ask for anything better.", "Arnaldo R. Bruno B.", 5], ["The best offices in Miami!! Great staff service and spaces. Excellent facilities!!! It's incredible", "Maria Eugenia Carmona", 5], ["Perfect place to work !!", "Sandra Couttenye Chocolat", 5], ["Nice place to work off the beaten path", "Hermes tri", 4], ["It couldn't be better!", "Ricardo R. Nava Z.", 5]]
 
 T = {
 'en': dict(
@@ -51,7 +53,7 @@ T = {
     explore='Explore the house',
     strip=[('Available now', lambda n: f'{n} offices'), ('Address', '5798 SW 68 St'), ('Access', '24/7'), ('Terms', 'Month to month')],
     intro_h='A one-story house turned coworking — natural light, a living room, a garden, and an office door that’s yours.',
-    intro_p='Home base for freelancers, small teams, therapists, consultants and remote workers who want somewhere calmer than an office tower. Flexible, relaxed, and balanced between work and life.',
+    intro_p='Home base for freelancers, small teams, therapists, consultants and remote workers who want somewhere calmer.',
     tour_k='Sheet 01 — The house', tour_h='Walk through<br>the house.', tour_p='Seven rooms, one front door. Pick a room to look inside.',
     rooms=[
         ('garden2', 'Garden', 'Picnic tables under the trees — for lunch, calls in the fresh air, or a break between meetings.'),
@@ -105,7 +107,7 @@ T = {
     explore='Conoce la casa',
     strip=[('Disponibles hoy', lambda n: f'{n} oficinas'), ('Dirección', '5798 SW 68 St'), ('Acceso', '24/7'), ('Términos', 'Mes a mes')],
     intro_h='Una casa de un piso convertida en coworking: luz natural, una sala, un jardín y una oficina con puerta propia.',
-    intro_p='El lugar para freelancers, equipos pequeños, terapeutas, consultores y trabajadores remotos que buscan algo más tranquilo que una torre de oficinas. Flexible, relajado y con balance entre el trabajo y la vida.',
+    intro_p='El lugar para freelancers, equipos pequeños, terapeutas, consultores y trabajadores remotos que buscan algo más tranquilo.',
     tour_k='Plano 01 — La casa', tour_h='Recorre<br>la casa.', tour_p='Siete espacios, una sola puerta. Elige uno para verlo por dentro.',
     rooms=[
         ('garden2', 'Jardín', 'Mesas bajo los árboles para almorzar, hacer llamadas al aire libre o descansar entre reuniones.'),
@@ -169,7 +171,7 @@ def page(t):
         f'<img src="{img(k)}" alt="" loading="lazy" width="72" height="56"><span><small>{i+1:02d}</small>{nm}</span></button>'
         for i, (k, nm, d) in enumerate(t['rooms']))
     items = ''.join(
-        f'<li><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICONS[ic]}"/></svg></span>'
+        f'<li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICONS[ic]}"/></svg></span>'
         f'<div><b>{ti}</b><span>{d}</span></div></li>' for ic, ti, d in t['items'])
     band = ''.join(f'<img src="{img(k)}" alt="{esc(al)}" loading="lazy">' for k, al in t['band'])
     av_tag = f'<span class="mono">{t["available_n"](n)}</span>' if n > 0 else ''
@@ -178,7 +180,7 @@ def page(t):
         f'<div class="space-top"><h3>{ti}</h3>{av_tag if av else ""}</div>'
         f'<div class="space-bot"><p>{d}</p><a class="btn light" data-cta href="{cta(t, topic)}">{c}</a></div></article>'
         for k, ti, av, d, c, topic in t['spaces'])
-    reviews = ''.join(f'<figure><blockquote>“{q}”</blockquote><figcaption>{who} · {t["rev_src"]}</figcaption></figure>' for q, who in REVIEWS)
+    reviews = ''.join(f'<figure><blockquote>“{esc(q)}”</blockquote><figcaption><span class="stars" aria-label="{st} stars">{"★"*st}{"☆"*(5-st)}</span>{esc(who)} · {t["rev_src"]}</figcaption></figure>' for q, who, st in REVIEWS)
     faqs = ''.join(f'<details{" open" if i == 0 else ""}><summary>{q}<span aria-hidden="true"></span></summary><p>{ans}</p></details>' for i, (q, ans) in enumerate(t['faqs']))
     avail_badge = f'<p class="badge"><i aria-hidden="true"></i>{t["avail"](n)}</p>' if n > 0 else ''
     sticky_avail = f'<span class="sa"><i aria-hidden="true"></i>{t["avail"](n)}</span>' if n > 0 else ''
@@ -239,7 +241,7 @@ def page(t):
 <section class="teal"><div class="wrap intro"><h2>{t['intro_h']}</h2><p>{t['intro_p']}</p></div></section>
 
 <section id="house" class="bp"><div class="wrap pad">
-<div class="head"><h2 class="big">{t['tour_h']}</h2><p>{t['tour_p']}</p></div>
+<div class="head"><h2 class="big">{t['tour_h']}</h2></div>
 <div class="tour">
 <div class="tour-view"><img id="tourImg" src="{img(r0[0])}" alt="{esc(r0[1])}">
 <div class="tour-card"><span class="mono" id="tourCode">04 / 07</span><h3 id="tourName">{r0[1]}</h3><p id="tourDesc">{r0[2]}</p></div></div>
@@ -257,7 +259,8 @@ def page(t):
 <section class="bp"><div class="wrap pad">
 <div class="head"><h2 class="big">{t['rev_h']}</h2>
 <a class="rating" href="{MAPS}"><span aria-hidden="true">★★★★★</span><span><b>5.0</b> {t['rev_badge']} →</span></a></div>
-<div class="reviews">{reviews}</div>
+<div class="reviews" id="reviews" tabindex="0" aria-label="{t['rev_h']}">{reviews}</div>
+<div class="rev-nav"><button type="button" class="rev-btn" data-dir="-1" aria-label="Previous">&#8592;</button><button type="button" class="rev-btn" data-dir="1" aria-label="Next">&#8594;</button></div>
 </div></section>
 
 <section id="faq" class="sand"><div class="wrap pad faq"><h2 class="big">{t['faq_h']}</h2><div class="qs">{faqs}</div></div></section>
@@ -342,10 +345,10 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 /* included */
 .inc{display:flex;flex-wrap:wrap;gap:56px 72px}
 .inc-head{flex:1 1 420px;display:flex;flex-direction:column;gap:28px}.inc-head p:last-child{margin:0;max-width:420px;color:#CFE0E2}
-.items{flex:1.3 1 560px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 40px;align-content:start}
-.items li{display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-top:1px solid rgba(255,255,255,.25)}
-.ic{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:#0A4F5C;display:flex;align-items:center;justify-content:center}
-.items b{font-size:20px;display:block}.items div span{color:#CFE0E2;font-size:16px}
+.items{flex:1.3 1 560px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px;align-content:start}
+.items li{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.25)}
+.ic{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;color:#0A4F5C;display:flex;align-items:center;justify-content:center}
+.items div{line-height:1.35}.items b{font-size:17px;display:block}.items div span{color:#CFE0E2;font-size:15px}
 .band{flex:1 1 100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .band img{width:100%;height:260px;object-fit:cover;border-radius:6px}
 /* spaces */
@@ -357,9 +360,10 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 /* reviews */
 .rating{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #10222A;border-radius:999px;padding:10px 22px 10px 14px;text-decoration:none;color:#10222A}
 .rating span:first-child{color:#C98500;font-size:22px;letter-spacing:2px}.rating b{font-size:20px}
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.reviews figure{margin:0;background:#fff;border:1.5px solid #10222A;border-radius:6px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.reviews blockquote{margin:0;font-size:22px;line-height:1.4}.reviews figcaption{color:#46575C}
+.reviews{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}.reviews:focus-visible{outline:3px solid #F4BC50}
+.reviews figure{flex:0 0 360px;scroll-snap-align:start;margin:0;background:#fff;border:1.5px solid #10222A;border-radius:6px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.reviews blockquote{margin:0;font-size:18px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}.stars{display:block;color:#C98500;letter-spacing:2px;margin-bottom:4px}
+.rev-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.rev-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #10222A;background:#fff;font-size:18px;cursor:pointer}.rev-btn:hover{background:#10222A;color:#fff}.reviews figcaption{color:#46575C}
 /* faq */
 .faq{display:flex;flex-wrap:wrap;gap:40px 80px}.faq h2{flex:1 1 300px}.qs{flex:2 1 560px}
 details{border-top:1px solid #10222A}details:last-child{border-bottom:1px solid #10222A}
@@ -386,7 +390,7 @@ footer{background:#10222A;color:#B5C8CB;overflow:hidden;padding-top:64px;padding
  .hero{min-height:720px}.links>a:not(.lang){display:none}.logo img{height:48px}
  .tour-view{min-height:420px}.tour-card{left:12px;right:12px;bottom:12px;padding:18px}
  .strip div{border-right:0;border-bottom:1px solid rgba(255,255,255,.45)}.strip div:last-child{border-bottom:0}
- .sa{display:none}.sticky{padding:6px}
+ .sa{display:none}.sticky{padding:6px}.strip{display:none}.reviews figure{flex-basis:280px;padding:24px}.reviews blockquote{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 '''
@@ -410,6 +414,8 @@ var HUBSPOT_URL = '';
     });
   });
   rooms.forEach(function(r){ var p = new Image(); p.src = r.img; });
+  var rv = document.getElementById('reviews');
+  document.querySelectorAll('.rev-btn').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
   var sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero'), visit = document.getElementById('visit');
   if ('IntersectionObserver' in window && sticky) {
     var seen = {};
