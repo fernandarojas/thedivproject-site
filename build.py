@@ -264,7 +264,7 @@ def page(t):
 <div class="head"><h2 class="big">{t['rev_h']}</h2>
 <a class="rating" href="{MAPS}"><span aria-hidden="true">★★★★★</span><span><b>5.0</b> {t['rev_badge']} →</span></a></div>
 <div class="reviews" id="reviews" tabindex="0" aria-label="{t['rev_h']}">{reviews}</div>
-<div class="rev-nav"><button type="button" class="rev-btn" data-dir="-1" aria-label="Previous">&#8592;</button><button type="button" class="rev-btn" data-dir="1" aria-label="Next">&#8594;</button></div>
+<div class="rev-nav"><div class="rev-bar" aria-hidden="true"><i id="revFill"></i></div><span class="rev-btns"><button type="button" class="rev-btn" data-dir="-1" aria-label="Previous">&#8592;</button><button type="button" class="rev-btn" data-dir="1" aria-label="Next">&#8594;</button></span></div>
 </div></section>
 
 <section id="faq" class="sand"><div class="wrap pad faq"><h2 class="big">{t['faq_h']}</h2><div class="qs">{faqs}</div></div></section>
@@ -369,7 +369,7 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 .reviews{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}.reviews:focus-visible{outline:3px solid #F4BC50}
 .reviews figure{flex:0 0 360px;scroll-snap-align:start;margin:0;background:#fff;border:1.5px solid #10222A;border-radius:6px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .reviews blockquote{margin:0;font-size:18px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:8;-webkit-box-orient:vertical;overflow:hidden}.stars{display:block;color:#C98500;letter-spacing:2px;margin-bottom:4px}
-.rev-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.rev-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #10222A;background:#fff;font-size:18px;cursor:pointer}.rev-btn:hover{background:#10222A;color:#fff}.reviews figcaption{color:#46575C}
+.rev-nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:16px}.rev-btns{display:flex;gap:8px}.rev-bar{flex:0 1 200px;height:3px;background:#D4E0E1;border-radius:3px;overflow:hidden}.rev-bar i{display:block;height:100%;width:0;background:#0A4F5C;border-radius:3px;transition:width .2s}.rev-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid #10222A;background:#fff;font-size:18px;cursor:pointer}.rev-btn:hover{background:#10222A;color:#fff}.reviews figcaption{color:#46575C}
 /* faq */
 .faq{display:flex;flex-wrap:wrap;gap:40px 80px}.faq h2{flex:1 1 300px}.qs{flex:2 1 560px}
 details{border-top:1px solid #10222A}details:last-child{border-bottom:1px solid #10222A}
@@ -421,6 +421,9 @@ var HUBSPOT_URL = '';
   });
   rooms.forEach(function(r){ var p = new Image(); p.src = r.img; });
   var rv = document.getElementById('reviews');
+  var fill = document.getElementById('revFill');
+  function prog(){ if(!rv||!fill) return; fill.style.width = Math.min(100, (rv.scrollLeft + rv.clientWidth) / rv.scrollWidth * 100) + '%'; }
+  if (rv) { rv.addEventListener('scroll', prog, {passive:true}); window.addEventListener('resize', prog); prog(); }
   document.querySelectorAll('.rev-btn').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
   var sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero'), visit = document.getElementById('visit');
   if ('IntersectionObserver' in window && sticky) {
