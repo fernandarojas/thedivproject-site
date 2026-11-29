@@ -177,10 +177,10 @@ def page(t):
         f'<li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICONS[ic]}"/></svg></span>'
         f'<div><b>{ti}</b><span>{d}</span></div></li>' for ic, ti, d in t['items'])
     band = ''.join(f'<img src="{img(k)}" alt="{esc(al)}" loading="lazy">' for k, al in t['band'])
-    av_tag = f'<span class="mono">{t["available_n"](n)}</span>' if n > 0 else ''
+    av_tag = f'<span class="mono avail-pill"><i aria-hidden="true"></i>{t["available_n"](n)}</span>' if n > 0 else ''
     spaces = ''.join(
         f'<article class="space"><img src="{img(k)}" alt="" loading="lazy"><div class="scrim"></div>'
-        f'<div class="space-top"><h3>{ti}</h3>{av_tag if av else ""}</div>'
+        f'<div class="space-top">{av_tag if av else ""}<h3>{ti}</h3></div>'
         f'<div class="space-bot"><p>{d}</p><a class="btn light" data-cta href="{cta(t, topic)}">{c}</a></div></article>'
         for k, ti, av, d, c, topic in t['spaces'])
     reviews = ''.join(f'<figure><blockquote>“{esc(q)}”</blockquote><figcaption><span class="stars" aria-label="{st} stars">{"★"*st}{"☆"*(5-st)}</span>{esc(who)} · {t["rev_src"]}</figcaption></figure>' for q, who, st in REVIEWS)
@@ -362,8 +362,8 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 /* spaces */
 .spaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .space{position:relative;min-height:440px;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:26px;background:#0A4F5C}
-.space>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.space .scrim{background:rgba(6,30,36,.6)}
-.space-top,.space-bot{position:relative}.space-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.space>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.space .scrim{background:linear-gradient(180deg,rgba(6,30,36,.4) 0%,rgba(6,30,36,.14) 32%,rgba(6,30,36,.55) 58%,rgba(6,30,36,.82) 100%)}
+.space-top,.space-bot{position:relative}.space-top{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.avail-pill{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-size:12px}.avail-pill i{width:8px;height:8px;border-radius:50%;background:#7EE0B0}
 .space h3{font-size:30px}.space-bot{display:flex;flex-direction:column;gap:16px}.space-bot p{margin:0;color:#E2E8E4}
 /* reviews */
 .rating{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #10222A;border-radius:999px;padding:10px 22px 10px 14px;text-decoration:none;color:#10222A}
