@@ -383,7 +383,7 @@ footer{background:#10222A;color:#B5C8CB;overflow:hidden;padding-top:64px;padding
 .sa{font-size:15px;display:flex;align-items:center;gap:8px}
 @media (max-width:720px){
  .wrap{padding-left:20px;padding-right:20px}.pad{padding-top:72px;padding-bottom:72px}.intro{padding-top:72px;padding-bottom:72px}
- .hero{min-height:720px}.links>a:not(.btn):not(.lang){display:none}.logo img{height:48px}
+ .hero{min-height:720px}.links>a:not(.lang){display:none}.logo img{height:48px}
  .tour-view{min-height:420px}.tour-card{left:12px;right:12px;bottom:12px;padding:18px}
  .strip div{border-right:0;border-bottom:1px solid rgba(255,255,255,.45)}.strip div:last-child{border-bottom:0}
  .sa{display:none}.sticky{padding:6px}
