@@ -250,7 +250,8 @@ def page(t):
 <div class="tour-card"><span class="mono" id="tourCode">04 / 07</span><h3 id="tourName">{r0[1]}</h3><p id="tourDesc">{r0[2]}</p></div></div>
 <div class="rooms" role="group" aria-label="{t['tour_room']}">{room_btns}</div>
 </div>
-<div class="swipe" tabindex="0" aria-label="{t['tour_room']}">{swipe}</div></div></section>
+<div class="swipe-wrap"><div class="swipe" id="swipe" tabindex="0" aria-label="{t['tour_room']}">{swipe}</div>
+<div class="rev-nav"><div class="rev-bar" aria-hidden="true"><i id="swipeFill"></i></div><span class="rev-btns"><button type="button" class="swipe-btn rev-btn" data-dir="-1" aria-label="Previous">&#8592;</button><button type="button" class="swipe-btn rev-btn" data-dir="1" aria-label="Next">&#8594;</button></span></div></div></div></section>
 
 <section id="included" class="teal"><div class="wrap pad inc">
 <div class="inc-head"><h2 class="big">{t['inc_h']}</h2><p>{t['inc_p']}</p></div>
@@ -344,7 +345,7 @@ h1{font-size:clamp(56px,9vw,132px);line-height:.92;font-weight:700;letter-spacin
 .room{flex:1;min-height:72px;display:flex;align-items:center;gap:14px;text-align:left;padding:8px 14px 8px 8px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;border-radius:6px;border:1.5px solid #C9D6D8;background:#fff;color:#10222A}
 .room img{width:72px;height:56px;object-fit:cover;border-radius:4px;flex:none}
 .room span{display:flex;flex-direction:column}.room small{font:400 11px 'DM Mono',monospace;letter-spacing:.06em;opacity:.75}
-.swipe{display:none}
+.swipe-wrap{display:none}
 .swipe-card{flex:0 0 300px;scroll-snap-align:start;background:#fff;border-radius:6px;overflow:hidden;border:1.5px solid #C9D6D8}.swipe-card img{width:100%;height:220px;object-fit:cover}.swipe-card div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}.swipe-card .mono{font-size:11px;color:#0A4F5C}.swipe-card h3{font-size:22px;line-height:1.15}.swipe-card p{margin:0;color:#46575C;font-size:15px;line-height:1.45}
 .room:hover{border-color:#0A4F5C}.room.on{background:#0A4F5C;border-color:#0A4F5C;color:#fff}
 .room:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid #F4BC50;outline-offset:2px}
@@ -396,7 +397,7 @@ footer{background:#10222A;color:#B5C8CB;overflow:hidden;padding-top:64px;padding
  .hero{min-height:720px}.links>a:not(.lang){display:none}.logo img{height:48px}
  .tour-view{min-height:420px}.tour-card{left:12px;right:12px;bottom:12px;padding:18px}
  .strip div{border-right:0;border-bottom:1px solid rgba(255,255,255,.45)}.strip div:last-child{border-bottom:0}
- .tour{display:none}.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;scroll-padding-left:20px} .sa{display:none}.sticky{padding:6px}.strip{display:none}.reviews figure{flex-basis:280px;padding:24px}.reviews blockquote{font-size:17px}
+ .tour{display:none}.swipe-wrap{display:block}.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;scroll-padding-left:20px} .sa{display:none}.sticky{padding:6px}.strip{display:none}.reviews figure{flex-basis:280px;padding:24px}.reviews blockquote{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 '''
@@ -421,10 +422,14 @@ var HUBSPOT_URL = '';
   });
   rooms.forEach(function(r){ var p = new Image(); p.src = r.img; });
   var rv = document.getElementById('reviews');
+  var sw = document.getElementById('swipe'), sf = document.getElementById('swipeFill');
+  function sprog(){ if(!sw||!sf) return; sf.style.width = Math.min(100, (sw.scrollLeft + sw.clientWidth) / sw.scrollWidth * 100) + '%'; }
+  if (sw) { sw.addEventListener('scroll', sprog, {passive:true}); window.addEventListener('resize', sprog); sprog(); }
+  document.querySelectorAll('.swipe-btn').forEach(function(b){ b.addEventListener('click', function(){ sw.scrollBy({left: +b.dataset.dir * 312, behavior: 'smooth'}); }); });
   var fill = document.getElementById('revFill');
   function prog(){ if(!rv||!fill) return; fill.style.width = Math.min(100, (rv.scrollLeft + rv.clientWidth) / rv.scrollWidth * 100) + '%'; }
   if (rv) { rv.addEventListener('scroll', prog, {passive:true}); window.addEventListener('resize', prog); prog(); }
-  document.querySelectorAll('.rev-btn').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
+  document.querySelectorAll('.rev-btn:not(.swipe-btn)').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
   var sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero'), visit = document.getElementById('visit');
   if ('IntersectionObserver' in window && sticky) {
     var seen = {};

@@ -17,10 +17,14 @@ var HUBSPOT_URL = '';
   });
   rooms.forEach(function(r){ var p = new Image(); p.src = r.img; });
   var rv = document.getElementById('reviews');
+  var sw = document.getElementById('swipe'), sf = document.getElementById('swipeFill');
+  function sprog(){ if(!sw||!sf) return; sf.style.width = Math.min(100, (sw.scrollLeft + sw.clientWidth) / sw.scrollWidth * 100) + '%'; }
+  if (sw) { sw.addEventListener('scroll', sprog, {passive:true}); window.addEventListener('resize', sprog); sprog(); }
+  document.querySelectorAll('.swipe-btn').forEach(function(b){ b.addEventListener('click', function(){ sw.scrollBy({left: +b.dataset.dir * 312, behavior: 'smooth'}); }); });
   var fill = document.getElementById('revFill');
   function prog(){ if(!rv||!fill) return; fill.style.width = Math.min(100, (rv.scrollLeft + rv.clientWidth) / rv.scrollWidth * 100) + '%'; }
   if (rv) { rv.addEventListener('scroll', prog, {passive:true}); window.addEventListener('resize', prog); prog(); }
-  document.querySelectorAll('.rev-btn').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
+  document.querySelectorAll('.rev-btn:not(.swipe-btn)').forEach(function(b){ b.addEventListener('click', function(){ rv.scrollBy({left: +b.dataset.dir * (rv.clientWidth * 0.8), behavior: 'smooth'}); }); });
   var sticky = document.querySelector('.sticky'), hero = document.querySelector('.hero'), visit = document.getElementById('visit');
   if ('IntersectionObserver' in window && sticky) {
     var seen = {};
